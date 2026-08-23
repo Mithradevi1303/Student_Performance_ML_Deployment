@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Prediction History</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container history-container">
+        <div class="card">
+            <div class="header">
+                <div class="icon">
+                    📜
+                </div>
+                <h1>Prediction History</h1>
+                <p>
+                    The last {{ predictions|length }} predictions made
+                </p>
+            </div>
+
+            {% if predictions|length == 0 %}
+            <p class="empty-state">
+                No predictions yet. Go back and try one!
+            </p>
+            {% else %}
+            <div class="table-wrapper">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Time (UTC)</th>
+                            <th>Hours Studied</th>
+                            <th>Previous Score</th>
+                            <th>Extracurricular</th>
+                            <th>Sleep Hours</th>
+                            <th>Papers Practiced</th>
+                            <th>Prediction</th>
+                            <th>Result</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for row in predictions %}
+                        <tr>
+                            <td>{{ row["created_at"] }}</td>
+                            <td>{{ row["hours_studied"] }}</td>
+                            <td>{{ row["previous_scores"] }}</td>
+                            <td>{{ row["extracurricular"] }}</td>
+                            <td>{{ row["sleep_hours"] }}</td>
+                            <td>{{ row["sample_papers"] }}</td>
+                            <td>{{ row["prediction"] }}</td>
+                            <td>{{ row["message"] }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% endif %}
+
+            <div class="history-link">
+                <a href="{{ url_for('home') }}">← Back to prediction form</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
